@@ -1,0 +1,11 @@
+# Minimal runtime dependencies; keep versions compatible with your Colab environment.
+# The project's model and adapter weights are separate from this code.
+torch
+transformers
+peft
+
+# Lightweight unit tests (do not download the model).
+pytest
+
+# Optional browser UI (Lesson 2.6 Part 3).
+gradio>=6,<7
