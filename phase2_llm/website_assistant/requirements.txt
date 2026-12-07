@@ -8,4 +8,4 @@ peft
 pytest
 
 # Optional browser UI (Lesson 2.6 Part 3).
-gradio
+gradio>=6,<7

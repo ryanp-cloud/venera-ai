@@ -31,3 +31,9 @@ The application requires a pasted/local context file; it does not perform retrie
 ## LIM-004 — Operational dependencies
 
 Running real inference requires the correct Qwen2.5-0.5B-Instruct base model, a compatible LoRA adapter, and installed PyTorch/Transformers/PEFT libraries. The model and adapter are not included in this starter scaffold. Colab `/content` files are temporary.
+
+## LIM-005 — Demo sharing and operational security
+
+The optional Gradio share tunnel makes the demo reachable from the internet when explicitly enabled. A 16-character demo password is required, and local mode binds to loopback, but these controls do not constitute production authentication, authorization, privacy controls, or abuse protection. Use only approved public sample text; never enter patient data or private credentials.
+
+The GitHub Actions workflow runs synthetic/fake-model tests without Qwen weights, and cannot prove answer grounding or privacy compliance. The manual model regression must be evaluated separately.

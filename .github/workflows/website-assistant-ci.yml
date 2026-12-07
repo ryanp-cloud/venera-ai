@@ -1,0 +1,62 @@
+name: Website assistant tests
+
+on:
+  pull_request:
+    paths:
+      - "phase2_llm/website_assistant/**"
+      - ".github/workflows/website-assistant-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "phase2_llm/website_assistant/**"
+      - ".github/workflows/website-assistant-ci.yml"
+
+# Tests need read-only repository access, never secrets or deployment permissions.
+permissions:
+  contents: read
+
+jobs:
+  unit-and-ui-smoke-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+
+    defaults:
+      run:
+        working-directory: phase2_llm/website_assistant
+
+    steps:
+      - name: Check out pull request code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install only test dependencies (not Qwen or LoRA)
+        run: python -m pip install "pytest>=8,<10" "gradio>=6,<7"
+
+      - name: Validate Python syntax
+        run: python -m compileall -q .
+
+      - name: Run unit, CLI, and Gradio smoke tests
+        run: python -m pytest -q tests
+
+      - name: Ensure no secrets or model weights were committed
+        run: |
+          python - <<'PY'
+          import re
+          import subprocess
+
+          # git ls-files examines committed files, not Colab's temporary data.
+          paths = subprocess.check_output(["git", "ls-files", "-z"], text=True).split("\0")
+          danger = re.compile(r"(^|/)(\.env(?:\..*)?|adapter_model\.[^/]+)$|\.(?:safetensors|gguf|pt|pth|ckpt|zip|bin)$", re.I)
+          bad = [path for path in paths if path and danger.search(path)]
+          if bad:
+              raise SystemExit("Restricted artifacts found in Git: " + ", ".join(bad))
+          print("No model weights, archives, or .env files committed.")
+          PY

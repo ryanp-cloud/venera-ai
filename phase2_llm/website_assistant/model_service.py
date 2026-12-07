@@ -74,17 +74,23 @@ class QwenLoRAGenerator:
         max_input_tokens: int = 1888,
         max_new_tokens: int = 160,
     ):
-        # Use lazy imports so basic tests need no model packages or GPU.
-        import torch
-        from transformers import AutoModelForCausalLM, AutoTokenizer
-        from peft import PeftModel
-
+        # Check the adapter BEFORE importing heavyweight model libraries.
+        # This makes missing-weights failures fast, clear, and testable on CPU.
         adapter_dir = Path(adapter_dir)
         if not (adapter_dir / "adapter_config.json").is_file():
             raise FileNotFoundError(
                 f"Missing {adapter_dir / 'adapter_config.json'}. "
                 "Upload and extract your trained LoRA adapter first."
             )
+
+        # Keep tests independent of model downloads and GPU availability.
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+        from peft import PeftModel
+
+        # Reject invalid token budgets rather than launching unpredictable inference.
+        if max_input_tokens <= 0 or max_new_tokens <= 0:
+            raise ValueError("Token budgets must be positive integers.")
 
         # Store inference settings on the instance for repeated questions.
         self.torch = torch
