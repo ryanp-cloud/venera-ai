@@ -1,0 +1,17 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.ipynb_checkpoints/
+.env
+.env.*
+*.safetensors
+*.bin
+adapter/
+checkpoints/
+outputs/
+.gradio/
+*.zip
+*.gguf
+*.pt
+*.pth
+*.ckpt

@@ -1,0 +1,5 @@
+Decision Support
+For complex cases: differential generation with citations, drug-interaction checks, and case-comparison retrieval.
+
+Disease Monitor
+Population-level signal detection for outbreak response and resource allocation by public-health authorities.
