@@ -1,0 +1,5 @@
+# Generated retrieval data may contain unapproved website text.
+data/
+__pycache__/
+.pytest_cache/
+*.pyc

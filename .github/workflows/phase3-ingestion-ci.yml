@@ -1,0 +1,36 @@
+name: Venera Phase 3 ingestion tests
+
+on:
+  pull_request:
+    paths:
+      - "phase3_rag/ingestion/**"
+      - ".github/workflows/phase3-ingestion-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "phase3_rag/ingestion/**"
+      - ".github/workflows/phase3-ingestion-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-ingestion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install lightweight test dependencies
+        run: python -m pip install "pytest>=8,<10" "beautifulsoup4>=4.12,<5"
+      - name: Check syntax
+        run: python -m compileall -q phase3_rag/ingestion
+      - name: Run ingestion tests
+        run: python -m pytest -q phase3_rag/ingestion/tests
