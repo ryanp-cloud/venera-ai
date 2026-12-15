@@ -1,0 +1,5 @@
+# Embedding output, derived text and downloaded model caches are not source code.
+data/
+__pycache__/
+.pytest_cache/
+*.pyc

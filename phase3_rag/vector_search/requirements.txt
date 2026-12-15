@@ -1,0 +1,4 @@
+# Dependencies for running real semantic embeddings in a separate Colab notebook.
+numpy>=1.26,<3
+sentence-transformers==6.3.0
+pytest>=8,<10
